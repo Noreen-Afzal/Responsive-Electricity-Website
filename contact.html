@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Electricity Hub</title>
+    <style>
+        /* ---------- RESET & BASE ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background: #f4f7fc;
+            color: #0b1a2e;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ---------- NAVIGATION (consistent with other pages) ---------- */
+        nav {
+            background: linear-gradient(145deg, #0b1f33 0%, #1a3a5c 100%);
+            color: white;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-bottom: 5px solid #f6b83d;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        nav h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav h2::before {
+            content: "⚡";
+            font-size: 2.1rem;
+            filter: drop-shadow(0 2px 4px rgba(246, 184, 61, 0.4));
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+            font-weight: 500;
+        }
+
+        nav ul li a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-size: 1.05rem;
+            padding: 0.4rem 0.2rem;
+            transition: 0.2s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav ul li a:hover {
+            color: #f6b83d;
+            border-bottom-color: #f6b83d;
+        }
+
+        nav ul li a.active {
+            color: #f6b83d;
+            border-bottom-color: #f6b83d;
+        }
+
+        /* ---------- PAGE HEADER ---------- */
+        .page-header {
+            background: linear-gradient(135deg, #1a3a5c 0%, #0b1f33 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-bottom: 3px solid #f6b83d;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: "📞";
+            position: absolute;
+            font-size: 10rem;
+            opacity: 0.06;
+            right: -1rem;
+            top: -2rem;
+            transform: rotate(10deg);
+        }
+
+        .page-header h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(to right, #ffffff, #f6d79b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            position: relative;
+        }
+
+        .page-header h1::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: #f6b83d;
+            margin: 0.8rem auto 0;
+            border-radius: 4px;
+        }
+
+        /* ---------- CONTACT SECTION ---------- */
+        .contact {
+            max-width: 700px;
+            margin: 3rem auto;
+            padding: 0 2rem 2rem;
+            flex: 1;
+            width: 100%;
+        }
+
+        /* Contact info cards above form */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .info-card {
+            background: white;
+            padding: 1.5rem 1rem;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            transition: 0.2s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: #f6b83d40;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+        }
+
+        .info-card .icon {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .info-card .label {
+            font-weight: 600;
+            color: #0b1a2e;
+            font-size: 0.95rem;
+        }
+
+        .info-card .value {
+            font-size: 0.9rem;
+            color: #2c3f57;
+            opacity: 0.8;
+            margin-top: 0.2rem;
+        }
+
+        /* ---------- FORM ---------- */
+        form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 28px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            transition: 0.2s ease;
+        }
+
+        form:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+        }
+
+        form input,
+        form textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            margin-bottom: 1.2rem;
+            border: 2px solid #e8edf3;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: 0.2s ease;
+            background: #fafbfc;
+            color: #0b1a2e;
+        }
+
+        form input:focus,
+        form textarea:focus {
+            outline: none;
+            border-color: #f6b83d;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(246, 184, 61, 0.1);
+        }
+
+        form input::placeholder,
+        form textarea::placeholder {
+            color: #8a9bb0;
+            opacity: 0.7;
+        }
+
+        form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        form button {
+            background: linear-gradient(145deg, #f6b83d, #e8a82e);
+            color: #0b1f33;
+            padding: 0.9rem 2.8rem;
+            border: none;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.15rem;
+            cursor: pointer;
+            transition: 0.2s ease;
+            box-shadow: 0 8px 18px rgba(246, 184, 61, 0.3);
+            width: 100%;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+        }
+
+        form button::before {
+            content: "✉️";
+            font-size: 1.2rem;
+        }
+
+        form button:hover {
+            background: linear-gradient(145deg, #fccf6b, #f6b83d);
+            transform: scale(1.02);
+            box-shadow: 0 12px 28px rgba(246, 184, 61, 0.4);
+        }
+
+        form button:active {
+            transform: scale(0.98);
+        }
+
+        /* ---------- FOOTER (consistent) ---------- */
+        footer {
+            background: #0b1f33;
+            color: #b6ccdd;
+            text-align: center;
+            padding: 2.2rem 1.5rem;
+            border-top: 3px solid #f6b83d;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            margin-top: auto;
+        }
+
+        footer p {
+            opacity: 0.85;
+        }
+
+        footer .footer-symbol {
+            color: #f6b83d;
+            margin: 0 6px;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 700px) {
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.8rem;
+                padding: 1rem 1.5rem;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                gap: 1.2rem;
+            }
+            .page-header h1 {
+                font-size: 2.6rem;
+            }
+            .contact {
+                padding: 0 1.5rem 1.5rem;
+            }
+            form {
+                padding: 1.8rem;
+            }
+            .contact-info {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header {
+                padding: 2rem 1rem;
+            }
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            .contact-info {
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+            }
+            form {
+                padding: 1.2rem;
+            }
+            form input,
+            form textarea {
+                padding: 0.7rem 1rem;
+                font-size: 0.95rem;
+            }
+            form button {
+                font-size: 1rem;
+                padding: 0.8rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h2>Electricity Hub</h2>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="page-header">
+        <h1>Contact Us</h1>
+    </section>
+
+    <section class="contact">
+        <!-- Contact info cards -->
+        <div class="contact-info">
+            <div class="info-card">
+                <span class="icon">📍</span>
+                <div class="label">Address</div>
+                <div class="value">123 Electric Ave, NY</div>
+            </div>
+            <div class="info-card">
+                <span class="icon">📞</span>
+                <div class="label">Phone</div>
+                <div class="value">+1 (800) 555‑0199</div>
+            </div>
+            <div class="info-card">
+                <span class="icon">✉️</span>
+                <div class="label">Email</div>
+                <div class="value">info@electrichub.com</div>
+            </div>
+            <div class="info-card">
+                <span class="icon">🕐</span>
+                <div class="label">Hours</div>
+                <div class="value">24/7 Support</div>
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <input type="text" placeholder="Subject (optional)">
+            <textarea rows="5" placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>
+            <span class="footer-symbol">⚡</span> 
+            © 2026 Electricity Hub 
+            <span class="footer-symbol" style="margin-left: 12px;">🔧</span>
+        </p>
+    </footer>
+
+</body>
+</html>
